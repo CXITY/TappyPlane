@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmjhq84uenj5d"]
+
+[ext_resource type="Script" uid="uid://gqimk50x5ceh" path="res://src/widgets/w_rank.gd" id="1_lia8v"]
+[ext_resource type="Texture2D" uid="uid://bs67ypxaa05ql" path="res://assets/textures/widgets/icons/medalGold.png" id="1_xru72"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lia8v"]
+font_size = 22
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g3rnx"]
+font_size = 12
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_katxf"]
+font_size = 12
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="w_rank" type="MarginContainer"]
+custom_minimum_size = Vector2(120, 55)
+size_flags_horizontal = 4
+script = ExtResource("1_lia8v")
+medal_texture = ExtResource("1_xru72")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="lab_empty" type="Label" parent="PanelContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "EMPTY"
+label_settings = SubResource("LabelSettings_lia8v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="real_medal" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="real_medal"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="tr_medal" type="TextureRect" parent="real_medal/HBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_xru72")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="real_medal/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="lab_name" type="Label" parent="real_medal/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "name:xxx"
+label_settings = SubResource("LabelSettings_g3rnx")
+vertical_alignment = 1
+
+[node name="lab_score" type="Label" parent="real_medal/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "score:999"
+label_settings = SubResource("LabelSettings_katxf")
+vertical_alignment = 1

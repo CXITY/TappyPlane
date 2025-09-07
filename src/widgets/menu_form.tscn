@@ -1,0 +1,153 @@
+[gd_scene load_steps=9 format=3 uid="uid://0ma6g8akkfm3"]
+
+[ext_resource type="Texture2D" uid="uid://di0c62wqxxpxk" path="res://assets/textures/widgets/others/UIbg.png" id="1_2v1u2"]
+[ext_resource type="Script" uid="uid://csygh61eo1u3m" path="res://src/widgets/menu_form.gd" id="1_x6vcd"]
+[ext_resource type="Texture2D" uid="uid://cf4urcy4ejis2" path="res://assets/textures/widgets/others/yellow_button00.png" id="2_x6vcd"]
+[ext_resource type="Texture2D" uid="uid://lfc2uf3ik7v" path="res://assets/textures/widgets/others/yellow_button13.png" id="3_iux83"]
+[ext_resource type="Texture2D" uid="uid://bllad25nq28qn" path="res://assets/textures/widgets/others/grey_button00.png" id="5_iux83"]
+[ext_resource type="PackedScene" uid="uid://du6rklhwosout" path="res://src/widgets/w_settings_popup.tscn" id="6_a3oce"]
+[ext_resource type="PackedScene" uid="uid://26opko564q1" path="res://src/widgets/w_rank_popup.tscn" id="7_g3rnx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dg77c"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MenuForm" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 576.0
+offset_bottom = 324.0
+size_flags_horizontal = 0
+script = ExtResource("1_x6vcd")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+texture = ExtResource("1_2v1u2")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="btn_new_game" type="TextureButton" parent="MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+texture_normal = ExtResource("2_x6vcd")
+texture_disabled = ExtResource("3_iux83")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/btn_new_game"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "NewGame"
+label_settings = SubResource("LabelSettings_dg77c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btn_settings" type="TextureButton" parent="MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+texture_normal = ExtResource("2_x6vcd")
+texture_disabled = ExtResource("5_iux83")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/btn_settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_dg77c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btn_rank" type="TextureButton" parent="MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+texture_normal = ExtResource("2_x6vcd")
+texture_disabled = ExtResource("5_iux83")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/btn_rank"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rank"
+label_settings = SubResource("LabelSettings_dg77c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btn_quit" type="TextureButton" parent="MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+texture_normal = ExtResource("2_x6vcd")
+texture_disabled = ExtResource("3_iux83")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/btn_quit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "QuitGame"
+label_settings = SubResource("LabelSettings_dg77c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="w_settings_popup" parent="." instance=ExtResource("6_a3oce")]
+visible = false
+layout_mode = 1
+
+[node name="w_rank_popup" parent="." instance=ExtResource("7_g3rnx")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = -150.0
+offset_top = -113.5
+offset_right = 150.0
+offset_bottom = 113.5
+
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/btn_new_game" to="." method="_on_btn_new_game_pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/btn_settings" to="." method="_on_btn_settings_pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/btn_rank" to="." method="_on_btn_rank_pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/btn_quit" to="." method="_on_btn_quit_pressed"]
+[connection signal="confirm_pressed" from="w_settings_popup" to="." method="_on_w_settings_popup_confirm_pressed"]
+[connection signal="btn_confirm_pressed" from="w_rank_popup" to="." method="_on_w_rank_popup_btn_confirm_pressed"]

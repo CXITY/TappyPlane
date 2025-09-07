@@ -1,0 +1,77 @@
+[gd_scene load_steps=9 format=3 uid="uid://4hu2xfdu6bfp"]
+
+[ext_resource type="Texture2D" uid="uid://bj5bl77gxeog0" path="res://assets/textures/others/background.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cslsncctrtxm0" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://dd3n280nrqjpx" path="res://parallax_background.gd" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://kuawc5mje4fa" path="res://src/entities/rock.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://570gx0on1dnh" path="res://src/widgets/game_form.tscn" id="6_7mycd"]
+[ext_resource type="AudioStream" uid="uid://b1n3v8x16io0p" path="res://assets/audio/music/Swinging Pants.ogg" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://dr8voircq0gu0" path="res://assets/audio/sound/gameover2.ogg" id="7_272bh"]
+[ext_resource type="Script" uid="uid://cxwmkposvas5q" path="res://src/game_state_machine.gd" id="8_5vw27"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_lquwl")
+max_spawn_rock_time = 2.0
+
+[node name="GameForm" parent="." instance=ExtResource("6_7mycd")]
+unique_name_in_owner = true
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 283.0
+offset_top = 152.0
+offset_right = 283.0
+offset_bottom = 152.0
+mouse_filter = 2
+
+[node name="ScoreContainer" parent="GameForm" index="0"]
+offset_left = -22.0
+offset_top = -147.0
+offset_right = 31.0
+offset_bottom = -69.0
+
+[node name="w_game_over_popup" parent="GameForm" index="1"]
+offset_top = -121.0
+offset_bottom = 143.0
+
+[node name="Background" type="ParallaxBackground" parent="."]
+script = ExtResource("2_h2yge")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Background"]
+unique_name_in_owner = true
+position = Vector2(-1, 0)
+motion_mirroring = Vector2(576, 0)
+
+[node name="Background" type="Sprite2D" parent="Background/ParallaxLayer"]
+unique_name_in_owner = true
+position = Vector2(289, 162)
+scale = Vector2(0.72, 0.675)
+texture = ExtResource("1_0xm2m")
+
+[node name="rock" parent="." instance=ExtResource("4_1bvp3")]
+light_mask = 0
+visibility_layer = 0
+position = Vector2(631, 116)
+rotation = 3.14159
+
+[node name="audio_bgm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_272bh")
+autoplay = true
+bus = &"BGM"
+
+[node name="audio_game_over" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_272bh")
+bus = &"SFX"
+
+[node name="GameStateMachine" type="Node" parent="." node_paths=PackedStringArray("agent")]
+script = ExtResource("8_5vw27")
+agent = NodePath("..")
+metadata/_custom_type_script = "uid://cxwmkposvas5q"
+
+[connection signal="quit_pressed" from="GameForm" to="." method="_on_game_form_quit_pressed"]
+[connection signal="ready_pressed" from="GameForm" to="." method="_on_game_form_ready_pressed"]
+
+[editable path="GameForm"]

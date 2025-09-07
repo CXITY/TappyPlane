@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://kuawc5mje4fa"]
+
+[ext_resource type="Script" uid="uid://dhrowob2huq2k" path="res://src/entities/rock.gd" id="1_taih8"]
+[ext_resource type="Texture2D" uid="uid://djkiupc05u0i" path="res://assets/textures/entities/rocks/rock.png" id="2_iw7ly"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_taih8"]
+
+[node name="rock" type="CharacterBody2D" groups=["rock"]]
+position = Vector2(140, 155)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_taih8")
+
+[node name="Rock" type="Sprite2D" parent="."]
+texture = ExtResource("2_iw7ly")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+position = Vector2(-240, -205)
+polygon = PackedVector2Array(249, 87, 249, 87, 255, 87, 265, 186, 267, 200, 279, 261, 282, 273, 292, 321, 189, 321, 217, 216, 223, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_taih8")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

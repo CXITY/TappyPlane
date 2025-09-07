@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://b4tyikxphb7om"]
+
+[ext_resource type="Texture2D" uid="uid://dp54dcgrb5wv6" path="res://assets/textures/entities/planes/planeYellow1.png" id="1_1aqx8"]
+[ext_resource type="Script" uid="uid://bs3cbek32s2nc" path="res://src/entities/plane.gd" id="1_tg23q"]
+[ext_resource type="Texture2D" uid="uid://d0bcqgl73e1vy" path="res://assets/textures/entities/planes/planeYellow2.png" id="2_tg23q"]
+[ext_resource type="Texture2D" uid="uid://dduq6trey1eiu" path="res://assets/textures/entities/planes/planeYellow3.png" id="3_liop6"]
+[ext_resource type="AudioStream" uid="uid://b0fe7ukpremmf" path="res://assets/audio/sound/coin1.ogg" id="5_liop6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ho1q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1aqx8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tg23q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_liop6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mdkha"]
+
+[node name="plane" type="CharacterBody2D"]
+position = Vector2(70, 28)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_tg23q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-3, 3)
+sprite_frames = SubResource("SpriteFrames_1ho1q")
+autoplay = "default"
+frame_progress = 0.0790864
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_mdkha")
+
+[node name="audio_flap" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_liop6")
+bus = &"SFX"
